@@ -1,0 +1,82 @@
+
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ t.rules }} | MySpace{% endblock %}
+{% block page_title %}{{ t.rules }}{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <div class="welcome-card mb-8">
+
+        <span class="welcome-label">
+            {{ t.welcome_rules }}
+        </span>
+
+        <h2 class="text-3xl font-bold mt-4">
+            {{ t.rules_title }} 💜
+        </h2>
+
+        <p class="mt-3 text-slate-600">
+            {{ t.rules_description }}
+        </p>
+
+    </div>
+
+    <div class="settings-card">
+
+        <div class="space-y-6">
+
+            <div>
+                <h3 class="font-bold">
+                    01. {{ t.personal_data }}
+                </h3>
+
+                <p class="text-slate-400 text-sm mt-2">
+                    {{ t.personal_data_text }}
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold">
+                    02. {{ t.settings_rules }}
+                </h3>
+
+                <p class="text-slate-400 text-sm mt-2">
+                    {{ t.settings_rules_text }}
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold">
+                    03. {{ t.site_usage }}
+                </h3>
+
+                <p class="text-slate-400 text-sm mt-2">
+                    {{ t.site_usage_text }}
+                </p>
+            </div>
+
+        </div>
+
+        <form method="POST" action="{% url 'rules' %}" class="mt-8">
+            {% csrf_token %}
+
+            <label class="flex gap-3 items-start text-sm mb-5">
+                <input type="checkbox" name="accepted" class="mt-1" {% if request.COOKIES.accepted_rules == 'on' %}checked{% endif %}>
+
+                {{ t.accept_text }}
+            </label>
+
+            <button class="primary-button w-full">
+                {{ t.accept_rules }} →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

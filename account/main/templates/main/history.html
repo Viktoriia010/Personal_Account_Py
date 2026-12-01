@@ -1,0 +1,48 @@
+
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ t.history }} | MySpace{% endblock %}
+{% block page_title %}{{ t.history }}{% endblock %}
+
+{% block content %}
+
+<div class="mb-8">
+    <h2 class="text-3xl font-bold">{{ t.your_history }} 📖</h2>
+    <p class="text-slate-400 mt-2">
+        {{ t.history_description }}
+    </p>
+</div>
+
+<div class="settings-card">
+
+    <h3 class="font-bold text-lg mb-6">
+        {{ t.last_visit }}
+    </h3>
+
+    {% if request.COOKIES.last_visit %}
+
+        <div class="history-item">
+            <div class="history-dot"></div>
+
+            <div>
+                <p class="font-semibold">
+                    {{ t.visited_site }}
+                </p>
+
+                <p class="text-sm text-slate-400 mt-1">
+                    {{ request.COOKIES.last_visit }}
+                </p>
+            </div>
+        </div>
+
+    {% else %}
+
+        <p class="text-slate-400">
+            {{ t.empty_history }}
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

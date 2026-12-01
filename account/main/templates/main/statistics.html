@@ -1,0 +1,107 @@
+
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ t.my_statistics }} | MySpace{% endblock %}
+{% block page_title %}{{ t.my_statistics }}{% endblock %}
+
+{% block content %}
+
+<div class="mb-8">
+
+    <h2 class="text-3xl font-bold">
+        {{ t.your_activity }} ✨
+    </h2>
+
+    <p class="text-slate-400 mt-2">
+        {{ t.activity_description }}
+    </p>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+    <!-- Username -->
+    <div class="stat-card">
+
+        <div class="stat-icon icon-purple">♡</div>
+
+        <p class="stat-title">
+            {{ t.username }}
+        </p>
+
+        <h3 class="stat-number text-2xl">
+            {{ request.COOKIES.username|default:t.guest }}
+        </h3>
+
+    </div>
+
+
+    <!-- Visits -->
+    <div class="stat-card">
+
+        <div class="stat-icon icon-blue">◷</div>
+
+        <p class="stat-title">
+            {{ t.total_visits_stat }}
+        </p>
+
+        <h3 class="stat-number">
+            {{ request.COOKIES.visit_count|default:"0" }}
+        </h3>
+
+    </div>
+
+
+    <!-- Theme -->
+    <div class="stat-card">
+
+        <div class="stat-icon icon-pink">☼</div>
+
+        <p class="stat-title">
+            {{ t.current_theme_stat }}
+        </p>
+
+        <h3 class="stat-number text-2xl">
+
+            {% if request.COOKIES.theme == 'dark' %}
+                {{ t.dark_theme }}
+            {% else %}
+                {{ t.light_theme }}
+            {% endif %}
+
+        </h3>
+
+    </div>
+
+
+    <!-- Last visit -->
+    <div class="stat-card">
+
+        <div class="stat-icon icon-green">◴</div>
+
+        <p class="stat-title">
+            {{ t.last_visit }}
+        </p>
+
+        <h3 class="stat-number text-xl">
+            {{ request.COOKIES.last_visit|default:t.no_data }}
+        </h3>
+
+    </div>
+
+</div>
+
+
+<div class="settings-card mt-6">
+
+    <h3 class="font-bold text-lg">
+        {{ t.your_activity }}
+    </h3>
+
+    <p class="text-slate-400 text-sm mt-2">
+        {{ t.cookies_info }}
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load static %}
+
+    <title>{% block title %}MySpace{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <link rel="stylesheet" href="{% static 'main/css/styles.css' %}">
+</head>
+
+<body class="{% if request.COOKIES.theme == 'dark' %}dark{% endif %} bg-[#f7f7fc] text-slate-800">
+
+<div class="flex min-h-screen">
+
+    <aside class="sidebar w-64 hidden lg:flex flex-col p-6">
+
+        <a href="{% url 'dashboard' %}" class="flex items-center gap-3 mb-12">
+            <div class="logo-icon">M</div>
+            <span class="text-2xl font-bold tracking-tight">MySpace</span>
+        </a>
+
+        <p class="menu-label">{{ t.main_section }}</p>
+
+        <nav class="space-y-2 mt-4">
+
+            <a href="{% url 'dashboard' %}" class="nav-link">
+                <span>⌂</span> {{ t.home }}
+            </a>
+
+            <a href="{% url 'statistics' %}" class="nav-link">
+                <span>◷</span> {{ t.statistics }}
+            </a>
+
+            <a href="{% url 'history' %}" class="nav-link">
+                <span>↻</span> {{ t.history }}
+            </a>
+
+        </nav>
+
+        <p class="menu-label mt-10">{{ t.settings_section }}</p>
+
+        <nav class="space-y-2 mt-4">
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                <span>⚙</span> {{ t.settings }}
+            </a>
+
+            <a href="{% url 'rules' %}" class="nav-link">
+                <span>♧</span> {{ t.rules }}
+            </a>
+
+        </nav>
+
+        <div class="mt-auto sidebar-profile">
+
+            <div class="flex items-center gap-3">
+
+                <div class="avatar">
+                    {{ request.COOKIES.username|first|upper|default:"U" }}
+                </div>
+
+                <div class="min-w-0">
+                    <p class="font-semibold truncate">
+                        {{ request.COOKIES.username|default:t.guest }}
+                    </p>
+
+                    <p class="text-xs text-slate-400">
+                        {{ t.personal_account }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="flex-1 min-w-0">
+
+        <header class="topbar px-6 lg:px-10 py-5 flex justify-between items-center">
+
+            <div>
+                <p class="text-sm text-slate-400">
+                    {{ t.personal_space }}
+                </p>
+
+                <h1 class="text-xl font-bold">
+                    {% block page_title %}MySpace{% endblock %}
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                <a href="{% url 'settings' %}" class="icon-button">
+                    ⚙
+                </a>
+
+                <div class="avatar">
+                    {{ request.COOKIES.username|first|upper|default:"U" }}
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="p-6 lg:p-10 max-w-7xl mx-auto">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-message mb-5">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+        <footer class="text-center text-sm text-slate-400 py-8">
+            © 2026 MySpace. {{ t.footer }} 💜
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

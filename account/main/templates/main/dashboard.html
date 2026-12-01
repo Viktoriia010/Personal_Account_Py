@@ -1,0 +1,204 @@
+
+{% extends 'main/layout.html' %}
+
+{% block title %}MySpace{% endblock %}
+{% block page_title %}{{ t.home }}{% endblock %}
+
+{% block content %}
+
+<!-- Welcome -->
+<div class="welcome-card mb-8">
+
+    <div class="relative z-10">
+
+        <span class="welcome-label">{{ t.welcome_label }}</span>
+
+        <h2 class="text-3xl lg:text-4xl font-bold mt-4">
+            {% if username is None %}
+                {{ t.welcome }} 💜
+            {% else %}
+                {{ t.welcome_named }} {{ username }}! 💜
+            {% endif %}
+        </h2>
+
+        <p class="text-slate-600 mt-3 max-w-lg">
+            {{ t.welcome_text }}
+        </p>
+
+        {% if username is None %}
+        <form method="POST" action="{% url 'dashboard' %}" class="mt-6 flex flex-wrap gap-3">
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="username_form"
+                placeholder="{{ t.enter_name }}"
+                required
+                class="soft-input max-w-xs"
+            >
+
+            <button class="primary-button" type="submit">
+                {{ t.save_name }}
+            </button>
+        </form>
+        {% endif %}
+
+    </div>
+
+    <div class="welcome-decoration">✦</div>
+</div>
+
+
+<!-- Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">◷</div>
+
+        <p class="stat-title">{{ t.visits }}</p>
+
+        <h3 class="stat-number">
+            {{ request.COOKIES.visit_count|default:"0" }}
+        </h3>
+
+        <p class="stat-description">{{ t.total_visits }}</p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon icon-pink">♡</div>
+
+        <p class="stat-title">{{ t.appearance }}</p>
+
+        <h3 class="stat-number text-2xl">
+            {% if request.COOKIES.theme == 'dark' %}
+                {{ t.dark_theme }}
+            {% else %}
+                {{ t.light_theme }}
+            {% endif %}
+        </h3>
+
+        <p class="stat-description">{{ t.current_theme_stat }}</p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon icon-blue">⌘</div>
+
+        <p class="stat-title">{{ t.interface_language }}</p>
+
+        <h3 class="stat-number text-2xl">
+            {% if language == 'en' %}
+                English
+            {% else %}
+                Українська
+            {% endif %}
+        </h3>
+
+        <p class="stat-description">{{ t.interface_language }}</p>
+    </div>
+
+</div>
+
+
+<!-- Quick actions -->
+<div class="mb-5">
+
+    <h3 class="section-title">{{ t.quick_access }}</h3>
+
+    <p class="text-slate-400 text-sm mt-1">
+        {{ t.manage_account }}
+    </p>
+
+</div>
+
+
+<!-- Action cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+    <a href="{% url 'settings' %}" class="action-card">
+
+        <div class="action-icon icon-purple">⚙</div>
+
+        <div>
+            <h4 class="font-bold">{{ t.settings }}</h4>
+
+            <p class="text-sm text-slate-400 mt-1">
+                {% if language == 'en' %}
+                    Change your theme and interface language
+                {% else %}
+                    Змінюйте тему та мову інтерфейсу
+                {% endif %}
+            </p>
+        </div>
+
+        <span class="ml-auto">→</span>
+
+    </a>
+
+
+    <a href="{% url 'statistics' %}" class="action-card">
+
+        <div class="action-icon icon-blue">◷</div>
+
+        <div>
+            <h4 class="font-bold">{{ t.statistics }}</h4>
+
+            <p class="text-sm text-slate-400 mt-1">
+                {% if language == 'en' %}
+                    View your activity
+                {% else %}
+                    Переглядайте свою активність
+                {% endif %}
+            </p>
+        </div>
+
+        <span class="ml-auto">→</span>
+
+    </a>
+
+
+    <a href="{% url 'history' %}" class="action-card">
+
+        <div class="action-icon icon-pink">↻</div>
+
+        <div>
+            <h4 class="font-bold">{{ t.history }}</h4>
+
+            <p class="text-sm text-slate-400 mt-1">
+                {% if language == 'en' %}
+                    View your recent visits
+                {% else %}
+                    Переглядайте останні відвідування
+                {% endif %}
+            </p>
+        </div>
+
+        <span class="ml-auto">→</span>
+
+    </a>
+
+
+    <a href="{% url 'rules' %}" class="action-card">
+
+        <div class="action-icon icon-green">♧</div>
+
+        <div>
+            <h4 class="font-bold">{{ t.rules }}</h4>
+
+            <p class="text-sm text-slate-400 mt-1">
+                {% if language == 'en' %}
+                    Read the website usage rules
+                {% else %}
+                    Ознайомтеся з правилами використання
+                {% endif %}
+            </p>
+        </div>
+
+        <span class="ml-auto">→</span>
+
+    </a>
+
+</div>
+
+{% endblock %}
